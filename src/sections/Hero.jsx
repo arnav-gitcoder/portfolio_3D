@@ -1,9 +1,12 @@
-import { useRef } from "react";
+import { lazy, Suspense, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { Link } from "react-scroll";
 import NodeField from "../components/NodeField";
 import Terminal from "../components/Terminal";
+
+// Loaded separately so the page text appears before the 3D model.
+const PlanetScene = lazy(() => import("../components/PlanetScene"));
 
 const Hero = () => {
   const rootRef = useRef(null);
@@ -31,6 +34,11 @@ const Hero = () => {
       className="relative flex flex-col justify-center min-h-screen px-6 pt-28 pb-16 overflow-hidden md:px-10"
     >
       <NodeField />
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <Suspense fallback={null}>
+          <PlanetScene />
+        </Suspense>
+      </div>
 
       <div className="relative z-10 grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
         <div>
