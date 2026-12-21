@@ -5,9 +5,9 @@ import { useMediaQuery } from "react-responsive";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 const Services = () => {
-  const text = `I build secure, high-performance full-stack apps
-    with smooth UX to drive growth 
-    not headaches.`;
+  const text = `Building applications end to end,
+    and keeping them secure from
+    the code to the network.`;
   const serviceRefs = useRef([]);
   const isDesktop = useMediaQuery({ minWidth: "48rem" }); //768px
   useGSAP(() => {
@@ -28,8 +28,8 @@ const Services = () => {
   return (
     <section id="services" className="min-h-screen bg-black rounded-t-4xl">
       <AnimatedHeaderSection
-        subTitle={"Crafting What Happens Behind the Interface"}
-        title={"Skills & Services"}
+        subTitle={"Build, defend, investigate"}
+        title={"Skills"}
         text={text}
         textColor={"text-white"}
         withScrollTrigger={true}

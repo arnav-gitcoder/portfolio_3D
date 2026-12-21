@@ -1,9 +1,9 @@
-import React, { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { Link } from "react-scroll";
-import { socials } from "../constants";
+import { socials, contactInfo } from "../constants";
 
 const Navbar = () => {
   const navbarRef = useRef(null);
@@ -143,16 +143,23 @@ const Navbar = () => {
         {/* LINKS */}
 
         <div className="flex flex-col text-5xl gap-y-2 md:text-6xl lg:text-7xl">
-          {["Home", "About", "Projects", "Contact"].map((section, index) => (
-            <div key={index} ref={(el) => (linksRef.current[index] = el)}>
+          {[
+            { label: "Home", to: "home" },
+            { label: "Skills", to: "services" },
+            { label: "About", to: "about" },
+            { label: "Projects", to: "projects" },
+            { label: "Contact", to: "contact" },
+          ].map(({ label, to }, index) => (
+            <div key={to} ref={(el) => (linksRef.current[index] = el)}>
               <Link
                 className="transition-all duration-300 cursor-pointer hover:text-white"
-                to={`${section.toLowerCase()}`}
+                to={to}
+                onClick={() => isOpen && toggleMenu()}
                 smooth
                 offset={0}
                 duration={1000}
               >
-                {section}
+                {label}
               </Link>
             </div>
           ))}
@@ -166,9 +173,18 @@ const Navbar = () => {
           <div className="font-light">
             <p className="tracking-wider text-white/50">Email</p>
 
-            <p className="text-xl tracking-widest lowercase">
-              srivastavaarnav2004@gmail.com
-            </p>
+            <a
+              href={`mailto:${contactInfo.email}`}
+              className="text-xl tracking-widest lowercase hover:text-white transition-all duration-300"
+            >
+              {contactInfo.email}
+            </a>
+            <a
+              href={contactInfo.phoneHref}
+              className="block mt-1 text-lg tracking-widest hover:text-white transition-all duration-300"
+            >
+              {contactInfo.phone}
+            </a>
           </div>
 
           {/* SOCIALS */}
@@ -195,7 +211,10 @@ const Navbar = () => {
 
       {/* BURGER BUTTON */}
 
-      <div
+      <button
+        type="button"
+        aria-label={isOpen ? "Close menu" : "Open menu"}
+        aria-expanded={isOpen}
         onClick={toggleMenu}
         style={{
           transform: showBurger ? "scale(1)" : "scale(0)",
@@ -211,7 +230,7 @@ const Navbar = () => {
           ref={bottomlineRef}
           className="block w-9 h-0.5 bg-white rounded-sm origin-center"
         />
-      </div>
+      </button>
     </>
   );
 };

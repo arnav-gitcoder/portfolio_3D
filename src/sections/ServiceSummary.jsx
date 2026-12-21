@@ -36,15 +36,15 @@ const ServiceSummary = () => {
   return (
     <section className="mt-20 overflow-hidden font-light leading-snug text-center mb-42 contact-text-responsive">
       <div id="title-service-1">
-        <p>Security</p>
+        <p>Full-Stack</p>
       </div>
       <div
         id="title-service-2"
         className="flex items-center justify-center gap-3 translate-x-16"
       >
-        <p className="font-normal">Development</p>
+        <p className="font-normal">Security</p>
         <div className="w-10 h-1 md:w-32 bg-gold" />
-        <p>Deployment</p>
+        <p>Networks</p>
       </div>
       <div
         id="title-service-3"
@@ -54,10 +54,10 @@ const ServiceSummary = () => {
         <div className="w-10 h-1 md:w-32 bg-gold" />
         <p className="italic">Frontend</p>
         <div className="w-10 h-1 md:w-32 bg-gold" />
-        <p>Databases</p>
+        <p>Mobile</p>
       </div>
       <div id="title-service-4" className="translate-x-48">
-        <p>Scalability</p>
+        <p>Forensics</p>
       </div>
     </section>
   );
